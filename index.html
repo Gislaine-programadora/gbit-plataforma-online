@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gbit-Hub - Plataforma para Desenvolvedores</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-code-branch"></i>
+                <span>Gbit-Hub</span>
+            </div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Início</a>
+                <a href="#about">Sobre</a>
+                <a href="#framework">Framework</a>
+                <a href="#feed">Feed</a>
+                <a href="#community">Comunidade</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="user-section" id="userSection" style="display: none;">
+                    <button class="btn-icon" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-avatar" id="userAvatar">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <div class="dropdown-menu" id="userDropdown">
+                            <div class="dropdown-header">
+                                <div class="user-info">
+                                    <strong id="userDisplayName">Usuário</strong>
+                                    <span id="userDisplayEmail">email@exemplo.com</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-user"></i> Meu Perfil
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-cog"></i> Configurações
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Sair
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-secondary" id="loginBtn">Entrar</button>
+                    <button class="btn btn-primary" id="signupBtn">Cadastrar</button>
+                </div>
+                
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Gbit-Hub</span>
+                    <br>
+                    Compartilhe seu código com o mundo
+                </h1>
+                <p class="hero-subtitle">
+                    A plataforma definitiva para desenvolvedores compartilharem projetos, 
+                    códigos e se conectarem com a comunidade tech.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" id="getStartedBtn">
+                        <i class="fas fa-rocket"></i> Começar Agora
+                    </button>
+                    <button class="btn btn-secondary btn-lg">
+                        <i class="fas fa-play-circle"></i> Ver Demo
+                    </button>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong>10K+</strong>
+                        <span>Desenvolvedores</span>
+                    </div>
+                    <div class="stat">
+                        <strong>50K+</strong>
+                        <span>Projetos</span>
+                    </div>
+                    <div class="stat">
+                        <strong>100K+</strong>
+                        <span>Snippets</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O que é o Gbit-Hub?</h2>
+                <p class="section-subtitle">
+                    Uma plataforma social desenvolvida por devs, para devs
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Compartilhe Código</h3>
+                    <p>Publique seus snippets, projetos e soluções com syntax highlighting e formatação perfeita.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Conecte-se</h3>
+                    <p>Interaja com outros desenvolvedores, comente, curta e compartilhe conteúdos relevantes.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3>Exporte Imagens</h3>
+                    <p>Transforme seus posts em imagens profissionais para compartilhar nas redes sociais.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Divulgue Projetos</h3>
+                    <p>Mostre seu portfólio e ganhe visibilidade na comunidade de desenvolvedores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Framework Section -->
+    <section class="section section-dark" id="framework">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Gbit-Framework</h2>
+                <p class="section-subtitle">
+                    Ferramenta de desenvolvimento pronta para produção
+                </p>
+            </div>
+            
+            <div class="framework-content">
+                <div class="framework-info">
+                    <h3>Comece em segundos</h3>
+                    <p>
+                        O Gbit-Framework é uma ferramenta completa para desenvolvimento web moderno.
+                        Com suporte nativo para Vite, TypeScript, React e muito mais.
+                    </p>
+                    
+                    <div class="command-block">
+                        <div class="command-header">
+                            <span>Criar novo projeto</span>
+                            <button class="btn-copy" data-copy="npx create-gbit-app &quot;my-projeto&quot;">
+                                <i class="fas fa-copy"></i> Copiar
+                            </button>
+                        </div>
+                        <code>npx create-gbit-app "my-projeto"</code>
+                    </div>
+                    
+                    <div class="command-block">
+                        <div class="command-header">
+                            <span>Build para produção</span>
+                            <button class="btn-copy" data-copy="npx gbit-build">
+                                <i class="fas fa-copy"></i> Copiar
+                            </button>
+                        </div>
+                        <code>npx gbit-build</code>
+                    </div>
+                    
+                    <div class="framework-features">
+                        <div class="framework-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>TypeScript completo</span>
+                        </div>
+                        <div class="framework-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Vite ultra-rápido</span>
+                        </div>
+                        <div class="framework-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>React otimizado</span>
+                        </div>
+                        <div class="framework-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Deploy simples</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="framework-code">
+                    <div class="code-header">
+                        <span>App.tsx</span>
+                        <div class="code-actions">
+                            <i class="fas fa-circle" style="color: #ff5f56;"></i>
+                            <i class="fas fa-circle" style="color: #ffbd2e;"></i>
+                            <i class="fas fa-circle" style="color: #27c93f;"></i>
+                        </div>
+                    </div>
+                    <pre><code class="language-typescript">import { useState } from 'react'
+import './App.css'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+  return (
+    &lt;div className="app"&gt;
+      &lt;h1&gt;Gbit-Framework&lt;/h1&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Count: {count}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  )
+}
+
+export default App</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feed Section -->
+    <section class="section" id="feed">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Feed da Comunidade</h2>
+                <p class="section-subtitle">
+                    Veja o que a comunidade está criando
+                </p>
+            </div>
+            
+            <div class="feed-container">
+                <div class="feed-sidebar">
+                    <div class="sidebar-card">
+                        <h3>Filtros</h3>
+                        <div class="filter-options">
+                            <button class="filter-btn active" data-filter="all">
+                                <i class="fas fa-globe"></i> Todos
+                            </button>
+                            <button class="filter-btn" data-filter="code">
+                                <i class="fas fa-code"></i> Código
+                            </button>
+                            <button class="filter-btn" data-filter="project">
+                                <i class="fas fa-folder"></i> Projetos
+                            </button>
+                            <button class="filter-btn" data-filter="question">
+                                <i class="fas fa-question-circle"></i> Dúvidas
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-card">
+                        <h3>Tags Populares</h3>
+                        <div class="tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">React</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feed-main">
+                    <div class="create-post-card" id="createPostCard">
+                        <div class="create-post-header">
+                            <div class="user-avatar-small">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <input type="text" placeholder="O que você está desenvolvendo?" class="create-post-input" id="createPostInput" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="posts-container" id="postsContainer">
+                        <div class="loading-spinner" id="loadingSpinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <span>Carregando posts...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="section section-dark" id="community">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Junte-se à Comunidade</h2>
+                <p class="section-subtitle">
+                    Milhares de desenvolvedores já fazem parte
+                </p>
+            </div>
+            
+            <div class="cta-card">
+                <h3>Comece a compartilhar agora</h3>
+                <p>Crie sua conta grátis e faça parte da maior comunidade de desenvolvedores</p>
+                <button class="btn btn-primary btn-lg" id="ctaSignupBtn">
+                    <i class="fas fa-user-plus"></i> Criar Conta Gratuita
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-code-branch"></i>
+                        <span>Gbit-Hub</span>
+                    </div>
+                    <p>Plataforma para desenvolvedores compartilharem código e projetos.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Plataforma</h4>
+                    <a href="#">Início</a>
+                    <a href="#">Feed</a>
+                    <a href="#">Comunidade</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <a href="#">Documentação</a>
+                    <a href="#">Framework</a>
+                    <a href="#">API</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <a href="#">Ajuda</a>
+                    <a href="#">Contato</a>
+                    <a href="#">Termos</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gbit-Hub. Todos os direitos reservados.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <h2>Entrar no Gbit-Hub</h2>
+                <p class="auth-subtitle">Bem-vindo de volta! Entre com sua conta.</p>
+                
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>ou</span>
+                </div>
+                
+                <p class="auth-switch">
+                    Não tem conta? <a href="#" id="switchToSignup">Cadastre-se</a>
+                </p>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="auth-form" id="signupForm" style="display: none;">
+                <h2>Criar Conta</h2>
+                <p class="auth-subtitle">Junte-se à comunidade de desenvolvedores!</p>
+                
+                <form id="signupFormElement">
+                    <div class="form-group">
+                        <label>Nome completo</label>
+                        <input type="text" id="signupName" placeholder="Seu nome" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" placeholder="seu@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="signupPassword" placeholder="••••••••" required minlength="6">
+                        <small>Mínimo 6 caracteres</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Criar Conta
+                    </button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>ou</span>
+                </div>
+                
+                <p class="auth-switch">
+                    Já tem conta? <a href="#" id="switchToLogin">Entrar</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="createPostModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="createPostModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="create-post-form">
+                <h2>Criar Publicação</h2>
+                
+                <div class="post-type-tabs">
+                    <button class="post-type-tab active" data-type="text">
+                        <i class="fas fa-font"></i> Texto
+                    </button>
+                    <button class="post-type-tab" data-type="code">
+                        <i class="fas fa-code"></i> Código
+                    </button>
+                    <button class="post-type-tab" data-type="mixed">
+                        <i class="fas fa-layer-group"></i> Misto
+                    </button>
+                </div>
+                
+                <form id="createPostFormElement">
+                    <div class="form-group">
+                        <label>Título (opcional)</label>
+                        <input type="text" id="postTitle" placeholder="Dê um título para sua publicação">
+                    </div>
+                    
+                    <div class="form-group" id="textContentGroup">
+                        <label>Conteúdo</label>
+                        <textarea id="postContent" rows="6" placeholder="Compartilhe suas ideias, projetos ou dúvidas..."></textarea>
+                    </div>
+                    
+                    <div class="form-group" id="codeContentGroup" style="display: none;">
+                        <label>Código</label>
+                        <select id="postLanguage" class="form-select">
+                            <option value="javascript">JavaScript</option>
+                            <option value="typescript">TypeScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="csharp">C#</option>
+                            <option value="php">PHP</option>
+                            <option value="ruby">Ruby</option>
+                            <option value="go">Go</option>
+                            <option value="rust">Rust</option>
+                        </select>
+                        <textarea id="postCode" rows="10" placeholder="Cole seu código aqui..." class="code-textarea"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tags (separadas por vírgula)</label>
+                        <input type="text" id="postTags" placeholder="javascript, react, typescript">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelPostBtn">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Publicar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Mensagem</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

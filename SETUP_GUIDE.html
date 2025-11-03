@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Setup - Gbit-Hub</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff4747 0%, #ff8c42 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #ff4747;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff4747 0%, #ff8c42 100%);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .step h3 {
+            display: inline-block;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .step p {
+            color: #666;
+            line-height: 1.6;
+            margin-left: 56px;
+        }
+        
+        .code-block {
+            background: #1a1a2e;
+            color: #00ff00;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff4747;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #ff8c42;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+        
+        .alert i {
+            color: #ffc107;
+            margin-right: 0.5rem;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+        
+        .success i {
+            color: #28a745;
+        }
+        
+        .link-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff4747 0%, #ff8c42 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 0.5rem;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        
+        .link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 71, 71, 0.4);
+        }
+        
+        .icon {
+            margin-right: 0.5rem;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .checklist {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .checklist li {
+            padding: 0.5rem 0;
+            margin-left: 56px;
+        }
+        
+        .checklist li:before {
+            content: "□";
+            margin-right: 0.5rem;
+            color: #ff4747;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-code-branch"></i> Gbit-Hub Setup</h1>
+            <p>Configure seu banco de dados Supabase em 5 minutos!</p>
+        </div>
+        
+        <div class="content">
+            <div class="alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Importante:</strong> Você precisa criar a tabela "posts" no Supabase antes de poder publicar posts no Gbit-Hub.
+            </div>
+            
+            <!-- Passo 1 -->
+            <div class="step">
+                <span class="step-number">1</span>
+                <h3>Acesse o SQL Editor do Supabase</h3>
+                <p>Clique no link abaixo para abrir o SQL Editor do seu projeto:</p>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="https://lxipnvoevcktdlbxuegk.supabase.co/project/_/sql/new" target="_blank" class="link-btn">
+                        <i class="fas fa-external-link-alt icon"></i>
+                        Abrir SQL Editor
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Passo 2 -->
+            <div class="step">
+                <span class="step-number">2</span>
+                <h3>Copie o Script SQL</h3>
+                <p>Clique no botão "Copiar" abaixo para copiar todo o script de setup:</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copySQL()">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <pre id="sqlCode">-- Criar tabela posts
+CREATE TABLE IF NOT EXISTS posts (
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+    user_email TEXT NOT NULL,
+    user_name TEXT,
+    title TEXT,
+    content TEXT,
+    code TEXT,
+    language TEXT,
+    type TEXT DEFAULT 'text',
+    tags TEXT[] DEFAULT '{}',
+    likes INTEGER DEFAULT 0,
+    comments INTEGER DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Habilitar RLS
+ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
+
+-- Políticas de segurança
+CREATE POLICY "Posts públicos para leitura"
+    ON posts FOR SELECT USING (true);
+
+CREATE POLICY "Usuários autenticados criam posts"
+    ON posts FOR INSERT WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Autores atualizam seus posts"
+    ON posts FOR UPDATE USING (auth.uid() = user_id);
+
+CREATE POLICY "Autores deletam seus posts"
+    ON posts FOR DELETE USING (auth.uid() = user_id);
+
+-- Índices
+CREATE INDEX idx_posts_user_id ON posts(user_id);
+CREATE INDEX idx_posts_created_at ON posts(created_at DESC);</pre>
+                </div>
+            </div>
+            
+            <!-- Passo 3 -->
+            <div class="step">
+                <span class="step-number">3</span>
+                <h3>Execute o Script</h3>
+                <p>No SQL Editor do Supabase:</p>
+                <ul class="checklist">
+                    <li>Cole o script SQL copiado</li>
+                    <li>Clique no botão "RUN" (canto inferior direito)</li>
+                    <li>Aguarde a confirmação "Success. No rows returned"</li>
+                </ul>
+            </div>
+            
+            <!-- Passo 4 -->
+            <div class="step">
+                <span class="step-number">4</span>
+                <h3>Verifique a Tabela</h3>
+                <p>Após executar o script, verifique se a tabela foi criada:</p>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="https://lxipnvoevcktdlbxuegk.supabase.co/project/_/editor" target="_blank" class="link-btn">
+                        <i class="fas fa-table icon"></i>
+                        Ver Table Editor
+                    </a>
+                </div>
+                <p style="margin-top: 1rem;">Você deve ver a tabela "posts" com todas as colunas listadas.</p>
+            </div>
+            
+            <!-- Passo 5 -->
+            <div class="step">
+                <span class="step-number">5</span>
+                <h3>Teste o Gbit-Hub</h3>
+                <p>Agora seu banco está pronto! Volte para o site e teste:</p>
+                <ul class="checklist">
+                    <li>Recarregue a página do Gbit-Hub</li>
+                    <li>Faça login ou crie uma conta</li>
+                    <li>Clique em "Criar Publicação"</li>
+                    <li>Preencha os dados e clique em "Publicar"</li>
+                </ul>
+            </div>
+            
+            <div class="alert success">
+                <i class="fas fa-check-circle"></i>
+                <strong>Pronto!</strong> Seu Gbit-Hub está configurado e pronto para uso. Se tiver algum problema, abra o Console do navegador (F12) para ver mensagens de erro detalhadas.
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Precisa de ajuda?</strong></p>
+            <p style="color: #666; margin-top: 0.5rem;">
+                Verifique o arquivo <code>README.md</code> para instruções completas<br>
+                ou abra o Console do navegador (F12) para ver logs detalhados.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        function copySQL() {
+            const sqlCode = document.getElementById('sqlCode').textContent;
+            navigator.clipboard.writeText(sqlCode).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
+                btn.style.background = '#28a745';
+                
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copiar';
+                    btn.style.background = '#ff4747';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
